@@ -4,7 +4,6 @@ import Script from "next/script";
 
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
-import { ThemeProvider } from "@/components/theme/ThemeProvider";
 import { BRAND } from "@/lib/brand";
 
 import "./globals.css";
@@ -23,7 +22,8 @@ const display = Source_Serif_4({
   weight: ["600", "700"],
 });
 
-const themeInitScript = `(function(){document.documentElement.classList.add("nm-js");try{var t=localStorage.getItem('nomos-theme');if(t==='dark'){document.documentElement.classList.add('dark');document.documentElement.style.colorScheme='dark'}}catch(e){}})();`;
+// Marca que o JS está ativo: só então as animações de entrada escondem o estado inicial.
+const jsAtivoScript = `document.documentElement.classList.add("nm-js");`;
 
 export const metadata: Metadata = {
   title: `${BRAND.name} | ${BRAND.tagline}`,
@@ -36,14 +36,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="pt-BR" className={`${sans.variable} ${display.variable} scroll-smooth`} suppressHydrationWarning>
       <body className="min-h-screen bg-nm-surface text-nm-ink antialiased">
-        <Script id="nomos-theme-init" strategy="beforeInteractive">
-          {themeInitScript}
+        <Script id="nomos-js" strategy="beforeInteractive">
+          {jsAtivoScript}
         </Script>
-        <ThemeProvider>
-          <Navbar />
-          {children}
-          <Footer />
-        </ThemeProvider>
+        <Navbar />
+        {children}
+        <Footer />
       </body>
     </html>
   );

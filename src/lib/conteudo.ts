@@ -1,3 +1,4 @@
+/** Capítulos da narrativa, na ordem da página. `id` = `data-capitulo` da cena 3D. */
 export const RECURSOS = [
   {
     id: "cadastro",
@@ -14,18 +15,25 @@ export const RECURSOS = [
       "Com o acompanhamento ligado, novas publicações e andamentos entram na ficha do processo. Quando o texto traz o prazo, o vencimento é contado em dias úteis, na forma do art. 224 do CPC. Quando não traz, o Nomos pede conferência.",
   },
   {
-    id: "jurimetria",
-    nome: "Jurimetria",
-    titulo: "Quanto tempo o processo ainda deve levar.",
-    texto:
-      "Pergunte pelo número do processo e pelo tribunal. A jurimetria estima a duração total, o tempo já decorrido e o que ainda falta, com base em processos já encerrados.",
-  },
-  {
     id: "atividades",
     nome: "Atividades",
     titulo: "O trabalho do escritório em um quadro.",
     texto:
       "Tarefas e compromissos organizados em colunas, com prioridade, responsável, participantes, comentários, anexos e histórico de cada movimentação.",
+  },
+  {
+    id: "jurimetria",
+    nome: "Jurimetria",
+    titulo: "Quanto tempo o processo ainda deve levar.",
+    texto:
+      "Informe o número do processo e o tribunal. A jurimetria estima a duração total, o tempo já decorrido e o que ainda falta, com base em processos já encerrados.",
+  },
+  {
+    id: "inteligencia",
+    nome: "Inteligência",
+    titulo: "Um modelo que aprendeu com processos encerrados.",
+    texto:
+      "A estimativa vem de um modelo de aprendizado de máquina treinado com processos já finalizados. O assistente de jurimetria entende perguntas em texto livre: envie o número CNJ para uma previsão ou pergunte o tempo médio de uma área em um tribunal.",
   },
   {
     id: "dashboard",

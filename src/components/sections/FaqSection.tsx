@@ -5,7 +5,7 @@ import { PERGUNTAS } from "@/lib/conteudo";
 
 export function FaqSection() {
   return (
-    <section id="faq" className="scroll-mt-16 border-t border-nm-line bg-nm-card py-20 lg:py-28">
+    <section id="faq" data-capitulo="faq" className="relative scroll-mt-16 border-t border-nm-line bg-nm-card py-20 lg:py-28">
       <div className="mx-auto grid max-w-6xl [&>*]:min-w-0 gap-10 px-4 sm:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
         <div>
           <Revelar>

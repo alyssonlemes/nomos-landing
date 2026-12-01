@@ -3,7 +3,7 @@ import { BRAND, CONTACT_EMAIL, CONTATO_URL } from "@/lib/brand";
 
 export function Footer() {
   return (
-    <footer className="border-t border-nm-line bg-nm-card">
+    <footer className="relative z-10 border-t border-nm-line bg-nm-card">
       <div className="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-12 sm:px-6 md:flex-row md:items-end md:justify-between">
         <div>
           <BrandMark />

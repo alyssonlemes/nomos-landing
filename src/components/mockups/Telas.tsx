@@ -166,6 +166,34 @@ export function TelaJurimetria() {
   );
 }
 
+/** Assistente de jurimetria: saudação e exemplos reproduzem o texto do sistema. */
+export function TelaAssistente() {
+  return (
+    <Janela titulo="Jurimetria · Assistente">
+      <div className="nm-peca max-w-[92%] rounded-2xl rounded-bl-md border border-nm-line px-3.5 py-3 text-[12px] leading-relaxed" style={ordem(1)}>
+        <p>Olá! Sou o assistente de jurimetria da Nomos. Posso ajudar de duas formas:</p>
+        <p className="mt-2">
+          <span className="font-semibold">Previsão de um processo</span> — envie o número CNJ e o tribunal.
+        </p>
+        <p className="mt-1">
+          <span className="font-semibold">Tempo médio</span> — pergunte estatísticas da base local de processos já finalizados.
+        </p>
+      </div>
+      <div
+        className="nm-peca ml-auto mt-3 w-fit max-w-full rounded-2xl rounded-br-md bg-nm-subtle px-3.5 py-2.5 text-[12px] sm:text-[13px]"
+        style={ordem(4)}
+      >
+        Qual o tempo médio no Cível do TJSP?
+      </div>
+      <div className="nm-peca mt-3 flex items-center gap-1.5 px-1 text-nm-muted" style={ordem(6)} aria-hidden="true">
+        <span className="size-1.5 rounded-full bg-nm-muted/60" />
+        <span className="size-1.5 rounded-full bg-nm-muted/40" />
+        <span className="size-1.5 rounded-full bg-nm-muted/25" />
+      </div>
+    </Janela>
+  );
+}
+
 function CartaoAtividade({ titulo, prioridade, extra = true }: { titulo: string; prioridade: string; extra?: boolean }) {
   return (
     <div className="rounded-xl border border-nm-line bg-nm-card p-2.5 shadow-[0_6px_16px_-12px_rgb(0_0_0/0.35)]">

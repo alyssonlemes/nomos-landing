@@ -1,7 +1,5 @@
 @import "tailwindcss";
 
-@custom-variant dark (&:where(.dark, .dark *));
-
 :root {
   color-scheme: light;
   --nm-brand: #171717;
@@ -14,20 +12,6 @@
   --nm-muted: #737373;
   --nm-line: #e6e6e6;
   --nm-subtle: #f2f2f2;
-}
-
-.dark {
-  color-scheme: dark;
-  --nm-brand: #0d0d0d;
-  --nm-accent: #f4f4f5;
-  --nm-accent-hover: #ffffff;
-  --nm-on-accent: #171717;
-  --nm-surface: #111111;
-  --nm-card: #1a1a1a;
-  --nm-ink: #f5f5f5;
-  --nm-muted: #a3a3a3;
-  --nm-line: #2e2e2e;
-  --nm-subtle: #222222;
 }
 
 @theme inline {
@@ -164,4 +148,82 @@
 
 html:not(.nm-js) .nm-sai {
   opacity: 0;
+}
+
+/*
+ * Capítulos da narrativa 3D.
+ * `html.nm-3d` só existe quando a cena WebGL está ativa (ver Experiencia3D).
+ */
+.nm-respiro {
+  display: none;
+}
+
+.nm-tela {
+  margin-top: 2.25rem;
+}
+
+@media (min-width: 1024px) {
+  .nm-grade {
+    display: grid;
+    grid-template-columns: minmax(0, 30rem) minmax(0, 1fr);
+    align-items: center;
+    column-gap: 4rem;
+  }
+
+  .nm-tela {
+    margin-top: 0;
+  }
+
+  html.nm-3d .nm-capitulo {
+    min-height: var(--duracao, 175vh);
+  }
+
+  html.nm-3d .nm-fixo {
+    position: sticky;
+    top: 0;
+    display: flex;
+    min-height: 100vh;
+    align-items: center;
+  }
+
+  html.nm-3d .nm-grade {
+    grid-template-columns: minmax(0, 30rem);
+  }
+
+  html.nm-3d .nm-tela {
+    margin-top: 2.25rem;
+    max-width: 30rem;
+  }
+
+  html.nm-3d .nm-so-estatico {
+    display: none;
+  }
+}
+
+@media (max-width: 1023.98px) {
+  html.nm-3d .nm-respiro {
+    display: block;
+    height: 58svh;
+  }
+
+  html.nm-3d .nm-grade {
+    margin-inline: -0.25rem;
+    padding: 1.75rem 1.25rem;
+    border: 1px solid var(--nm-line);
+    border-radius: 1.75rem;
+    background: color-mix(in srgb, var(--nm-surface) 90%, transparent);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+
+  html.nm-3d .nm-so-estatico {
+    display: none;
+  }
+}
+
+@media (max-width: 1023.98px) {
+  html.nm-3d .nm-hero {
+    min-height: 118svh;
+    align-items: flex-end;
+  }
 }

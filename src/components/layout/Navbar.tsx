@@ -5,7 +5,6 @@ import { useEffect, useState } from "react";
 
 import { BotaoContato } from "@/components/layout/BotaoContato";
 import { BrandMark } from "@/components/layout/BrandMark";
-import { ThemeToggle } from "@/components/theme/ThemeToggle";
 
 const links = [
   { label: "Funcionalidades", href: "#funcionalidades" },
@@ -48,14 +47,12 @@ export function Navbar() {
         </nav>
 
         <div className="hidden items-center gap-2 md:flex">
-          <ThemeToggle />
           <BotaoContato variante="claro" compacto>
             Falar com o comercial
           </BotaoContato>
         </div>
 
         <div className="flex items-center gap-1 md:hidden">
-          <ThemeToggle />
           <button
             type="button"
             onClick={() => setAberto((valor) => !valor)}
