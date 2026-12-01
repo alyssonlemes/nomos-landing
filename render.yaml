@@ -1,6 +1,5 @@
 # Render Blueprint — Nomos Landing
-# NEXT_PUBLIC_APP_URL entra no bundle: defina antes do build.
-
+# NEXT_PUBLIC_CONTACT_EMAIL entra no bundle: defina antes do build.
 services:
   - type: web
     name: nomos-landing
@@ -12,7 +11,5 @@ services:
         value: "20"
       - key: NODE_ENV
         value: production
-      - key: NEXT_PUBLIC_APP_URL
-        sync: false
       - key: NEXT_PUBLIC_CONTACT_EMAIL
         sync: false

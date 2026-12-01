@@ -23,12 +23,12 @@ const display = Source_Serif_4({
   weight: ["600", "700"],
 });
 
-const themeInitScript = `(function(){try{var t=localStorage.getItem('nomos-theme');if(t==='dark'){document.documentElement.classList.add('dark');document.documentElement.style.colorScheme='dark'}}catch(e){}})();`;
+const themeInitScript = `(function(){document.documentElement.classList.add("nm-js");try{var t=localStorage.getItem('nomos-theme');if(t==='dark'){document.documentElement.classList.add('dark');document.documentElement.style.colorScheme='dark'}}catch(e){}})();`;
 
 export const metadata: Metadata = {
   title: `${BRAND.name} | ${BRAND.tagline}`,
   description:
-    "Gestão jurídica para escritórios: clientes, processos, equipe e estimativa de tempo de tramitação com dados do DataJud.",
+    "Gestão jurídica para escritórios de advocacia: processos preenchidos pelo DataJud, prazos contados, atividades da equipe, dashboard e jurimetria sobre o tempo de tramitação.",
   keywords: ["Nomos", "gestão jurídica", "escritório de advocacia", "jurimetria", "DataJud"],
 };
 

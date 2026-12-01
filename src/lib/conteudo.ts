@@ -1,37 +1,38 @@
-export const MODULOS = [
+export const RECURSOS = [
   {
-    titulo: "Clientes",
-    texto: "Pessoa física e jurídica no mesmo cadastro, com documento, contato e situação do relacionamento.",
+    id: "cadastro",
+    nome: "Cadastro",
+    titulo: "Informe o número. O processo se preenche.",
+    texto:
+      "Digite o número CNJ e consulte o DataJud. Tribunal, órgão julgador, valor da causa, assuntos, partes e andamentos chegam prontos para conferência.",
   },
   {
-    titulo: "Processos",
-    texto: "Número, tipo, status e equipe responsável. Cada ação fica ligada ao cliente e ao escritório.",
+    id: "prazos",
+    nome: "Prazos",
+    titulo: "Cada publicação vira um prazo contado.",
+    texto:
+      "Com o acompanhamento ligado, novas publicações e andamentos entram na ficha do processo. Quando o texto traz o prazo, o vencimento é contado em dias úteis, na forma do art. 224 do CPC. Quando não traz, o Nomos pede conferência.",
   },
   {
-    titulo: "Equipe",
-    texto: "Convites com papel: administrador, membro, visualizador ou assistente. Cada um vê o que lhe cabe.",
+    id: "jurimetria",
+    nome: "Jurimetria",
+    titulo: "Quanto tempo o processo ainda deve levar.",
+    texto:
+      "Pergunte pelo número do processo e pelo tribunal. A jurimetria estima a duração total, o tempo já decorrido e o que ainda falta, com base em processos já encerrados.",
   },
   {
-    titulo: "Jurimetria",
-    texto: "Estimativa de tempo de tramitação a partir do DataJud, com o tempo já decorrido e o que ainda falta.",
-  },
-] as const;
-
-export const PASSOS = [
-  {
-    numero: "01",
-    titulo: "Abra o escritório",
-    texto: "A conta nasce no sistema. A organização isola clientes, processos e usuários dos demais escritórios.",
+    id: "atividades",
+    nome: "Atividades",
+    titulo: "O trabalho do escritório em um quadro.",
+    texto:
+      "Tarefas e compromissos organizados em colunas, com prioridade, responsável, participantes, comentários, anexos e histórico de cada movimentação.",
   },
   {
-    numero: "02",
-    titulo: "Monte a carteira",
-    texto: "Cadastre clientes, registre os processos e convide quem vai acompanhar cada caso.",
-  },
-  {
-    numero: "03",
-    titulo: "Acompanhe a tramitação",
-    texto: "O painel do escritório mostra a carteira. A jurimetria estima quanto tempo o processo ainda deve levar.",
+    id: "dashboard",
+    nome: "Dashboard",
+    titulo: "A carteira inteira, em uma leitura.",
+    texto:
+      "Processos ativos, clientes, ações novas e a distribuição por status. Exporte o relatório para Excel quando precisar levar os números adiante.",
   },
 ] as const;
 
@@ -39,21 +40,25 @@ export const PERGUNTAS = [
   {
     pergunta: "O que é o Nomos?",
     resposta:
-      "É o sistema de gestão do escritório: clientes, processos, equipe e uma leitura de jurimetria sobre o tempo de tramitação.",
+      "Um sistema de gestão para escritórios de advocacia: clientes, processos, prazos, atividades da equipe, dashboard e jurimetria sobre o tempo de tramitação.",
+  },
+  {
+    pergunta: "De onde vêm os dados do processo?",
+    resposta:
+      "Do DataJud, a base pública do CNJ. Ao informar o número do processo, o Nomos traz os dados disponíveis para você conferir antes de salvar.",
+  },
+  {
+    pergunta: "O prazo calculado substitui a conferência do advogado?",
+    resposta:
+      "Não. O vencimento é estimado em dias úteis, descontando fins de semana e feriados nacionais. Recesso forense e feriados locais devem ser conferidos no texto da publicação.",
   },
   {
     pergunta: "Os dados de um escritório se misturam com os de outro?",
-    resposta:
-      "Não. Cada organização enxerga apenas os próprios clientes, processos, convites e usuários.",
+    resposta: "Não. Cada escritório enxerga apenas os próprios clientes, processos, atividades e usuários.",
   },
   {
-    pergunta: "O que a jurimetria entrega?",
+    pergunta: "Como começo a usar?",
     resposta:
-      "Uma estimativa de duração do processo, com o tempo já decorrido e o tempo restante, a partir dos dados do DataJud.",
-  },
-  {
-    pergunta: "Quem pode convidar a equipe?",
-    resposta:
-      "Administradores e o proprietário do escritório. Membro, visualizador e assistente trabalham na carteira sem gerir convites.",
+      "Escreva para o nosso comercial pelo e-mail. Apresentamos o sistema e preparamos o acesso do seu escritório.",
   },
 ] as const;
