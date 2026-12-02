@@ -1,6 +1,8 @@
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
+import { EVENTO_SINCRONIZAR } from "@/lib/navegacao";
+
 import { criarPalco } from "./cena/palco";
 import { ESTADO_INICIAL } from "./estado";
 import { montarLinhaDoTempo } from "./linhaDoTempo";
@@ -75,15 +77,18 @@ export function iniciarExperiencia(canvas: HTMLCanvasElement, aoPrimeiroQuadro: 
   observador.observe(document.body);
 
   window.addEventListener("resize", aoRedimensionar);
+  // navegação por menu (corte): coloca a cena direto no estado do destino, sem atravessar os capítulos
+  const sincronizar = () => {
+    linha.sincronizar();
+    quadro();
+  };
+  window.addEventListener(EVENTO_SINCRONIZAR, sincronizar);
 
   // gancho de inspeção, só em desenvolvimento
   const depuracao = window as Window & { __nomos3d?: { sincronizar: () => void; colisoes: () => string[] } };
   if (process.env.NODE_ENV !== "production") {
     depuracao.__nomos3d = {
-      sincronizar: () => {
-        linha.sincronizar();
-        quadro();
-      },
+      sincronizar,
       colisoes: () => palco.colisoes(),
     };
   }
@@ -92,6 +97,7 @@ export function iniciarExperiencia(canvas: HTMLCanvasElement, aoPrimeiroQuadro: 
     window.clearTimeout(espera);
     observador.disconnect();
     window.removeEventListener("resize", aoRedimensionar);
+    window.removeEventListener(EVENTO_SINCRONIZAR, sincronizar);
     gsap.ticker.remove(quadro);
     delete depuracao.__nomos3d;
     linha.destruir();

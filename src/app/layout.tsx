@@ -34,7 +34,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt-BR" className={`${sans.variable} ${display.variable} scroll-smooth`} suppressHydrationWarning>
+    <html lang="pt-BR" className={`${sans.variable} ${display.variable}`} suppressHydrationWarning>
       <body className="min-h-screen bg-nm-surface text-nm-ink antialiased">
         <Script id="nomos-js" strategy="beforeInteractive">
           {jsAtivoScript}

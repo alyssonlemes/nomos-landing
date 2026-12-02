@@ -33,7 +33,7 @@ export function HeroSection() {
             <div className="mt-10 flex flex-col gap-3 sm:flex-row">
               <BotaoContato />
               <a
-                href="#funcionalidades"
+                href="#cadastro"
                 className="inline-flex min-h-12 items-center justify-center rounded-xl border border-nm-line bg-nm-card/80 px-6 text-sm font-semibold text-nm-ink backdrop-blur transition-colors hover:border-nm-ink/40"
               >
                 Conhecer o sistema

@@ -94,6 +94,8 @@ export const ROTEIRO: Capitulo[] = [
       folhas: 6, rede: 0, redeGiro: 1.8, linha: 1, decorrido: 0.56,
     },
     saida: { camX: 0.8, camY: 2.0 },
+    // no celular, centraliza o conjunto de barras (que fica à direita da origem)
+    mobile: { entrada: { alvoX: 0.45 } },
   },
   {
     // Equipe: tudo volta a uma pilha organizada sobre a mesa.

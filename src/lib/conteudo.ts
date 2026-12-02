@@ -3,6 +3,7 @@ export const RECURSOS = [
   {
     id: "cadastro",
     nome: "Cadastro",
+    resumo: "Processo preenchido pelo número CNJ",
     titulo: "Informe o número. O processo se preenche.",
     texto:
       "Digite o número CNJ e consulte o DataJud. Tribunal, órgão julgador, valor da causa, assuntos, partes e andamentos chegam prontos para conferência.",
@@ -10,6 +11,7 @@ export const RECURSOS = [
   {
     id: "prazos",
     nome: "Prazos",
+    resumo: "Publicações e vencimentos contados",
     titulo: "Cada publicação vira um prazo contado.",
     texto:
       "Com o acompanhamento ligado, novas publicações e andamentos entram na ficha do processo. Quando o texto traz o prazo, o vencimento é contado em dias úteis, na forma do art. 224 do CPC. Quando não traz, o Nomos pede conferência.",
@@ -17,6 +19,7 @@ export const RECURSOS = [
   {
     id: "atividades",
     nome: "Atividades",
+    resumo: "O trabalho da equipe em quadro",
     titulo: "O trabalho do escritório em um quadro.",
     texto:
       "Tarefas e compromissos organizados em colunas, com prioridade, responsável, participantes, comentários, anexos e histórico de cada movimentação.",
@@ -24,6 +27,7 @@ export const RECURSOS = [
   {
     id: "jurimetria",
     nome: "Jurimetria",
+    resumo: "Tempo estimado de tramitação",
     titulo: "Quanto tempo o processo ainda deve levar.",
     texto:
       "Informe o número do processo e o tribunal. A jurimetria estima a duração total, o tempo já decorrido e o que ainda falta, com base em processos já encerrados.",
@@ -31,6 +35,7 @@ export const RECURSOS = [
   {
     id: "inteligencia",
     nome: "Inteligência",
+    resumo: "Modelo treinado e assistente",
     titulo: "Um modelo que aprendeu com processos encerrados.",
     texto:
       "A estimativa vem de um modelo de aprendizado de máquina treinado com processos já finalizados. O assistente de jurimetria entende perguntas em texto livre: envie o número CNJ para uma previsão ou pergunte o tempo médio de uma área em um tribunal.",
@@ -38,11 +43,20 @@ export const RECURSOS = [
   {
     id: "dashboard",
     nome: "Dashboard",
+    resumo: "Indicadores e exportação para Excel",
     titulo: "A carteira inteira, em uma leitura.",
     texto:
       "Processos ativos, clientes, ações novas e a distribuição por status. Exporte o relatório para Excel quando precisar levar os números adiante.",
   },
 ] as const;
+
+/** Destinos do menu, do índice lateral e do menu mobile, na ordem da página. */
+export const SECOES = [
+  ...RECURSOS.map((r, i) => ({ id: r.id, rotulo: r.nome, numero: String(i + 1).padStart(2, "0"), resumo: r.resumo, grupo: "funcionalidades" as const })),
+  { id: "equipe", rotulo: "Equipe", numero: undefined, resumo: "Perfis de acesso e convites", grupo: "escritorio" as const },
+  { id: "faq", rotulo: "Perguntas", numero: undefined, resumo: "Dúvidas frequentes", grupo: "escritorio" as const },
+  { id: "contato", rotulo: "Contato", numero: undefined, resumo: "Fale com o comercial", grupo: "escritorio" as const },
+];
 
 export const PERGUNTAS = [
   {

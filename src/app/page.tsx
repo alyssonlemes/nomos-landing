@@ -9,6 +9,7 @@ import {
   TelaPrazos,
 } from "@/components/mockups/Telas";
 import { Experiencia3D } from "@/components/experiencia/Experiencia3D";
+import { IndiceLateral } from "@/components/navegacao/IndiceLateral";
 import { Capitulo } from "@/components/sections/Capitulo";
 import { CtaSection } from "@/components/sections/CtaSection";
 import { FaqSection } from "@/components/sections/FaqSection";
@@ -37,6 +38,7 @@ export default function HomePage() {
   return (
     <>
       <Experiencia3D />
+      <IndiceLateral />
       <main className="relative z-10">
         <HeroSection />
 
@@ -44,7 +46,6 @@ export default function HomePage() {
           <Capitulo
             key={recurso.id}
             id={recurso.id}
-            ancora={i === 0 ? "funcionalidades" : undefined}
             numero={String(i + 1).padStart(2, "0")}
             rotulo={recurso.nome}
             titulo={recurso.titulo}
