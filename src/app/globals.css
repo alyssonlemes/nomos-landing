@@ -216,9 +216,12 @@ html:not(.nm-js) .nm-sai {
 }
 
 @media (max-width: 1023.98px) {
+  /* celular com 3D: a caneta ocupa uma faixa no alto e o texto (com o botão) cabe na primeira dobra */
   html.nm-3d .nm-hero {
-    min-height: 118svh;
-    align-items: flex-end;
+    min-height: 100svh;
+    align-items: flex-start;
+    padding-top: calc(4rem + 23svh);
+    padding-bottom: 2.5rem;
   }
 }
 

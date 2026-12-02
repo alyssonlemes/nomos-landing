@@ -30,7 +30,7 @@ export const ROTEIRO: Capitulo[] = [
     saida: { canRY: 1.1, canRX: 0.4, canY: 1.05, camX: 2.0, camZ: 7.2 },
     // no celular a caneta fica maior, quase horizontal e perto da mesa: sombra colada e sem vazio até o título
     mobile: {
-      entrada: { canX: -0.95, canY: 0.42, canZ: 0.45, canRX: 0.18, canRY: 0.42, canRZ: -1.42, canEscala: 0.92, alvoY: 0.55, camY: 1.7, desvioY: 0.12 },
+      entrada: { canX: -0.95, canY: 0.42, canZ: 0.45, canRX: 0.18, canRY: 0.42, canRZ: -1.42, canEscala: 0.8, alvoY: 0.55, camY: 1.7, desvioY: 0.33 },
       saida: { canRY: 0.95, canY: 0.5, camX: 2.1 },
     },
   },

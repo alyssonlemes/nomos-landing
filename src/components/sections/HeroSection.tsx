@@ -19,18 +19,18 @@ export function HeroSection() {
             <p className="text-xs font-semibold uppercase tracking-[0.26em] text-nm-muted">Nomos · Gestão jurídica</p>
           </Revelar>
           <Revelar ordem={1}>
-            <h1 className="mt-6 max-w-xl font-display text-[2.7rem] font-semibold leading-[1.04] tracking-[-0.02em] sm:text-6xl lg:text-[4.4rem]">
+            <h1 className="mt-4 max-w-xl font-display text-[2.3rem] font-semibold leading-[1.05] tracking-[-0.02em] sm:mt-6 sm:text-6xl lg:text-[4.4rem]">
               O escritório em ordem, do primeiro despacho ao último prazo.
             </h1>
           </Revelar>
           <Revelar ordem={2}>
-            <p className="mt-7 max-w-md text-base leading-relaxed text-nm-muted sm:text-[17px]">
+            <p className="mt-4 max-w-md text-[15px] leading-relaxed text-nm-muted sm:mt-7 sm:text-[17px]">
               O processo se preenche pelo número CNJ, publicações e andamentos chegam à ficha, os prazos são contados e a jurimetria estima quanto a
               tramitação ainda deve durar.
             </p>
           </Revelar>
           <Revelar ordem={3}>
-            <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-7 flex flex-col gap-3 sm:mt-10 sm:flex-row">
               <BotaoContato />
               <a
                 href="#cadastro"
