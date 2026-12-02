@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, Source_Serif_4 } from "next/font/google";
+import localFont from "next/font/local";
 import Script from "next/script";
 
 import { Footer } from "@/components/layout/Footer";
@@ -8,18 +8,22 @@ import { BRAND } from "@/lib/brand";
 
 import "./globals.css";
 
-const sans = Plus_Jakarta_Sans({
+// Fontes servidas pelo próprio site (arquivos em ./fontes, licença OFL-1.1).
+// O build não depende de baixar nada do Google Fonts.
+const sans = localFont({
+  src: "./fontes/plus-jakarta-sans-latin.woff2",
   variable: "--font-nomos-sans",
-  subsets: ["latin"],
+  weight: "200 800",
   display: "swap",
-  weight: ["400", "500", "600", "700"],
+  fallback: ["ui-sans-serif", "system-ui", "sans-serif"],
 });
 
-const display = Source_Serif_4({
+const display = localFont({
+  src: "./fontes/source-serif-4-latin.woff2",
   variable: "--font-nomos-display",
-  subsets: ["latin"],
+  weight: "200 900",
   display: "swap",
-  weight: ["600", "700"],
+  fallback: ["ui-serif", "Georgia", "serif"],
 });
 
 // Marca que o JS está ativo: só então as animações de entrada escondem o estado inicial.
