@@ -4,8 +4,11 @@ import { useEffect, useRef, useState } from "react";
 
 type Navegador = Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } };
 
+/** Largura a partir da qual a narrativa 3D de fundo (fixa) é usada. */
+export const LARGURA_NARRATIVA = "(min-width: 768px)";
+
 /** Decide se o aparelho comporta a cena 3D. Sem isso, a página fica na versão estática. */
-function podeRenderizar3D(): boolean {
+export function podeRenderizar3D(): boolean {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
   const nav = navigator as Navegador;
   if (nav.connection?.saveData) return false;
@@ -28,9 +31,14 @@ export function Experiencia3D() {
   const [ativa, setAtiva] = useState(false);
   const [pronta, setPronta] = useState(false);
 
+  // Abaixo de 768 px o celular tem a própria versão (cenas leves embutidas, ver CenaMobile).
   useEffect(() => {
     if (!podeRenderizar3D()) return;
-    setAtiva(true);
+    const largura = window.matchMedia(LARGURA_NARRATIVA);
+    const avaliar = () => setAtiva(largura.matches);
+    avaliar();
+    largura.addEventListener("change", avaliar);
+    return () => largura.removeEventListener("change", avaliar);
   }, []);
 
   useEffect(() => {

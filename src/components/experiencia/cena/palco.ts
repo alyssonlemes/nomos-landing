@@ -191,6 +191,18 @@ export function criarPalco(canvas: HTMLCanvasElement, qualidade: Qualidade) {
     renderer.render(cena, camera);
   }
 
+  /**
+   * Compila shaders e envia texturas antes de precisar delas: desenha, fora da
+   * tela, estados com todos os objetos (inclusive papéis meio transparentes).
+   */
+  function aquecer(estados: Estado[]) {
+    for (const e of estados) {
+      aplicar(e);
+      renderer.compile(cena, camera);
+      renderer.render(cena, camera);
+    }
+  }
+
   function descartar() {
     cena.traverse((obj) => {
       const malha = obj as THREE.Mesh;
@@ -209,6 +221,7 @@ export function criarPalco(canvas: HTMLCanvasElement, qualidade: Qualidade) {
 
   return {
     aplicar,
+    aquecer,
     colisoes,
     renderizar,
     redimensionar,

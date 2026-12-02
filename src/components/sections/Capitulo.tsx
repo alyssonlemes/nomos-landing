@@ -18,7 +18,9 @@ export function Capitulo({
   rotulo,
   titulo,
   texto,
+  textoCurto,
   tela,
+  cenaMobile,
   extra,
   duracao = "175vh",
 }: {
@@ -28,7 +30,11 @@ export function Capitulo({
   rotulo: string;
   titulo: string;
   texto: string;
+  /** versão enxuta do texto para o celular */
+  textoCurto?: string;
   tela?: ReactNode;
+  /** momento 3D do celular, entre o texto e a tela do sistema */
+  cenaMobile?: ReactNode;
   extra?: ReactNode;
   duracao?: string;
 }) {
@@ -53,13 +59,23 @@ export function Capitulo({
               </p>
             </Revelar>
             <Revelar ordem={1}>
-              <h2 className="mt-5 font-display text-[2rem] font-semibold leading-[1.12] tracking-tight sm:text-[2.6rem]">{titulo}</h2>
+              <h2 className="mt-4 font-display text-[2.25rem] font-semibold leading-[1.08] tracking-tight sm:mt-5 sm:text-[2.6rem]">{titulo}</h2>
             </Revelar>
             <Revelar ordem={2}>
-              <p className="mt-5 text-[15px] leading-relaxed text-nm-muted sm:text-base">{texto}</p>
+              <p className="mt-4 text-[15px] leading-relaxed text-nm-muted sm:mt-5 sm:text-base">
+                {textoCurto ? (
+                  <>
+                    <span className="md:hidden">{textoCurto}</span>
+                    <span className="hidden md:inline">{texto}</span>
+                  </>
+                ) : (
+                  texto
+                )}
+              </p>
             </Revelar>
             {extra}
           </div>
+          {cenaMobile}
           {tela && (
             <Revelar ordem={3} className="nm-tela">
               <Cena>{tela}</Cena>

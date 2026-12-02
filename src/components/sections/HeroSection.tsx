@@ -1,3 +1,4 @@
+import { CenaMobile } from "@/components/experiencia/mobile/CenaMobile";
 import { BotaoContato } from "@/components/layout/BotaoContato";
 import { TelaAcompanhamento } from "@/components/mockups/Telas";
 import { Cena } from "@/components/motion/Cena";
@@ -6,14 +7,25 @@ import { Revelar } from "@/components/motion/Revelar";
 const PILARES = ["Processos", "Prazos", "Atividades", "Jurimetria", "Dashboard"];
 
 /**
- * Abertura. Com a cena 3D, a caneta ocupa a metade direita e o texto a esquerda;
- * sem ela, a ficha do processo aparece no lugar.
+ * Abertura. Desktop/tablet com a cena 3D: a caneta ocupa a metade direita e o texto a esquerda;
+ * sem ela, a ficha do processo aparece no lugar. Celular: a caneta numa faixa no alto
+ * (cena leve embutida) e o texto com o botão na primeira dobra.
  */
 export function HeroSection() {
   return (
-    <section id="topo" data-capitulo="hero" className="nm-hero relative flex min-h-[100svh] items-center overflow-hidden pb-16 pt-28 sm:pt-32">
+    <section id="topo" data-capitulo="hero" className="nm-hero relative flex min-h-[100svh] items-start overflow-hidden pb-10 pt-16 sm:items-center sm:pb-16 sm:pt-32">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-[34rem] bg-[radial-gradient(ellipse_at_top,rgb(23_23_23/0.07),transparent_65%)]" />
-      <div className="relative mx-auto grid w-full max-w-6xl gap-14 px-4 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-16 [&>*]:min-w-0">
+      <div className="relative mx-auto grid w-full max-w-6xl gap-2 px-4 sm:gap-14 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-16 [&>*]:min-w-0">
+        <CenaMobile
+          momento="abertura"
+          rotulo="Caneta-tinteiro do Nomos girando enquanto a página rola"
+          className="-mx-4 h-[27svh]"
+          alternativa={
+            <Cena>
+              <TelaAcompanhamento />
+            </Cena>
+          }
+        />
         <div className="nm-hero-texto">
           <Revelar>
             <p className="text-xs font-semibold uppercase tracking-[0.26em] text-nm-muted">Nomos · Gestão jurídica</p>
@@ -25,8 +37,11 @@ export function HeroSection() {
           </Revelar>
           <Revelar ordem={2}>
             <p className="mt-4 max-w-md text-[15px] leading-relaxed text-nm-muted sm:mt-7 sm:text-[17px]">
-              O processo se preenche pelo número CNJ, publicações e andamentos chegam à ficha, os prazos são contados e a jurimetria estima quanto a
-              tramitação ainda deve durar.
+              <span className="md:hidden">Processos pelo número CNJ, prazos contados e jurimetria sobre o tempo de tramitação.</span>
+              <span className="hidden md:inline">
+                O processo se preenche pelo número CNJ, publicações e andamentos chegam à ficha, os prazos são contados e a jurimetria estima quanto a
+                tramitação ainda deve durar.
+              </span>
             </p>
           </Revelar>
           <Revelar ordem={3}>
@@ -52,7 +67,7 @@ export function HeroSection() {
           </Revelar>
         </div>
 
-        <Revelar ordem={2} className="nm-so-estatico">
+        <Revelar ordem={2} className="nm-so-estatico max-md:hidden">
           <Cena>
             <TelaAcompanhamento />
           </Cena>

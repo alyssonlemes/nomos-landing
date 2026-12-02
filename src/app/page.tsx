@@ -9,6 +9,8 @@ import {
   TelaPrazos,
 } from "@/components/mockups/Telas";
 import { Experiencia3D } from "@/components/experiencia/Experiencia3D";
+import { CenaMobile } from "@/components/experiencia/mobile/CenaMobile";
+import { BarraContato } from "@/components/navegacao/BarraContato";
 import { IndiceLateral } from "@/components/navegacao/IndiceLateral";
 import { Capitulo } from "@/components/sections/Capitulo";
 import { CtaSection } from "@/components/sections/CtaSection";
@@ -25,6 +27,14 @@ const TELAS = {
   dashboard: <TelaDashboard />,
 } as const;
 
+/** Momentos 3D do celular (só aparecem abaixo de 768 px). */
+const CENAS_MOBILE: Partial<Record<(typeof RECURSOS)[number]["id"], React.ReactNode>> = {
+  cadastro: <CenaMobile momento="assinatura" rotulo="A caneta assina o documento do processo" className="-mx-4 mt-6 h-[40svh]" />,
+  jurimetria: (
+    <CenaMobile momento="jurimetria" rotulo="Os papéis viram barras e a caneta traça o tempo decorrido" className="-mx-4 mt-6 h-[42svh]" />
+  ),
+};
+
 const EQUIPE = [
   {
     titulo: "Perfis de acesso",
@@ -39,6 +49,7 @@ export default function HomePage() {
     <>
       <Experiencia3D />
       <IndiceLateral />
+      <BarraContato />
       <main className="relative z-10">
         <HeroSection />
 
@@ -50,7 +61,9 @@ export default function HomePage() {
             rotulo={recurso.nome}
             titulo={recurso.titulo}
             texto={recurso.texto}
+            textoCurto={recurso.textoCurto}
             tela={TELAS[recurso.id]}
+            cenaMobile={CENAS_MOBILE[recurso.id]}
             duracao={recurso.id === "inteligencia" || recurso.id === "cadastro" ? "240vh" : "200vh"}
           />
         ))}
